@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi princesa hermosa 💖</title>
+
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+<div class="hearts">
+  <span>❤</span>
+  <span>❤</span>
+  <span>❤</span>
+  <span>❤</span>
+  <span>❤</span>
+  <span>❤</span>
+  <span>❤</span>
+  <span>❤</span>
+</div>
+
+<div class="container">
+
+  <div class="card" id="cardContent">
+
+    <div class="envelope"></div>
+
+    <h1>Una carta para mi princesa hermosa 💗</h1>
+
+    <p>
+      Hice esto especialmente para ti.
+    </p>
+
+    <button onclick="abrirCarta()">
+      Abrir 💌
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+function cambiarContenido(html){
+  const card = document.getElementById("cardContent");
+
+  card.classList.add("fade-out");
+
+  setTimeout(() => {
+
+    card.innerHTML = html;
+
+    card.classList.remove("fade-out");
+
+    void card.offsetWidth;
+
+    card.classList.add("fade-in");
+
+  }, 500);
+}
+
+function abrirCarta(){
+
+  const musica = document.getElementById("musica");
+
+  if(musica){
+    musica.play().catch(err => console.log(err));
+  }
+
+  cambiarContenido(`
+
+    <h1>Hola mi princesa hermosa 🌷</h1>
+
+    <p>
+      Hoy quise hacer algo especial para ti porque hay cosas que a veces no logro demostrar muy bien ultimamente.
+    </p>
+
+    <p>
+      Quiero que sepas que te amo muchísimo y que eres una de las personas más importantes de mi vida.
+    </p>
+
+    <p>
+      Cada día que paso contigo me hace sentir afortunado de tenerte a mi lado, y lamento mucho no poder demostrarlo estos dias.
+    </p>
+
+    <button onclick="segundaParte()">
+      Sigue leyendo 💗
+    </button>
+
+  `);
+
+}
+
+function segundaParte(){
+
+  cambiarContenido(`
+
+    <h1>Lo que amo de ti mi niña 💗✨</h1>
+
+    <p> 💌 Tus hermosos ojos</p>
+
+    <p> 💌 Tu linda sonrisa</p>
+
+    <p> 💌 Tu forma de ser</p>
+
+    <p> 💌 Lo linda que eres conmigo</p>
+
+    <p> 💌 Tu forma de hacerme feliz</p>
+
+    <p> 💌 Todo lo que te hace ser tú</p>
+
+    <button onclick="terceraParte()">
+      siguiente 🌷
+    </button>
+
+  `);
+}
+
+function terceraParte(){
+
+  cambiarContenido(`
+
+    <h1>Gracias 💗</h1>
+
+    <p>
+      Gracias por cada momento que hemos compartido juntos.
+    </p>
+
+    <p>
+      Gracias por cada sonrisa que me haz dado.
+    </p>
+
+    <p>
+      Gracias por estar conmigo incluso en mis días difíciles y apoyarme en todo momento.
+    </p>
+
+    <p>
+      Quiero seguir construyendo recuerdos contigo y seguir aprendiendo a amarte cada día más.
+    </p>
+
+    <button onclick="finalCarta()">
+      una ultima cosita 💌
+    </button>
+
+  `);
+}
+
+function finalCarta(){
+
+  cambiarContenido(`
+
+    <div class="final-heart">💗</div>
+
+    <h1>Pia 💗</h1>
+
+    <p>
+      No importa cuánto tiempo pase,
+      siempre habrá una razón más para seguir amándote.
+    </p>
+
+    <p>
+      Eres mi princessita hermosa,
+      mi persona favorita,
+      y alguien que quiero cuidar siempre.
+    </p>
+
+    <p>
+      Te amo para siempre 💗🌷
+    </p>
+
+    <button onclick="explosionCorazones()">
+     Te amo mucho 💗
+    </button>
+
+  `);
+}
+
+function explosionCorazones(){
+
+  document.body.insertAdjacentHTML("beforeend", `
+  <canvas id="matrixLove"></canvas>
+
+  <div id="mensajeFinal">
+      Gracias por ser la mujer de mi vida <br>
+      Te amo para siempre, Pia 💗
+  </div>
+`);
+
+  const canvas = document.getElementById("matrixLove");
+  const ctx = canvas.getContext("2d");
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const frases = [
+    "TE AMO ",
+    "PIA ",
+    "MI PRINCESA ",
+    "TE AMO PARA SIEMPRE",
+    "MI AMOR ",
+    "PIA",
+    "TE AMO"
+  ];
+
+  const fontSize = 24;
+
+  const columns = Math.floor(canvas.width / 120);
+
+  const drops = [];
+
+  for(let i = 0; i < columns; i++){
+    drops[i] = 1;
+  }
+
+  function draw(){
+
+    ctx.fillStyle = "rgba(0,0,0,0.08)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle = "#ff7db3";
+    ctx.font = fontSize + "px Arial";
+
+    for(let i = 0; i < drops.length; i++){
+
+      const text =
+      frases[Math.floor(Math.random() * frases.length)];
+
+      ctx.fillText(
+        text,
+        i * 120,
+        drops[i] * fontSize
+      );
+
+      if(
+        drops[i] * fontSize > canvas.height &&
+        Math.random() > 0.975
+      ){
+        drops[i] = 0;
+      }
+
+      drops[i]++;
+    }
+  }
+
+  setInterval(draw, 60);
+}  
+</script>
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</body>
+</html>
